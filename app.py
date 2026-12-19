@@ -786,8 +786,7 @@ def render_sidebar():
                 st.warning("Candidate database reset.")
                 st.rerun()
 
-        # Logout button
-        if st.button("🚪 Sign Out", use_container_width=True):
+        def handle_sign_out():
             session_tok = st.session_state.get("session_token")
             if session_tok:
                 db.delete_session(session_tok)
@@ -795,7 +794,9 @@ def render_sidebar():
             st.session_state["session_token"] = ""
             st.session_state["active_tab"] = NAV_OPTIONS[0]
             st.query_params.clear()
-            st.rerun()
+
+        # Logout button
+        st.button("🚪 Sign Out", use_container_width=True, on_click=handle_sign_out)
             
     return nav_choice
 
